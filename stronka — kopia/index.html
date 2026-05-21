@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEXAGEN — Premium Zakupy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════ BANER ═══════════ -->
+<div class="baner" id="baner">
+  <div class="baner-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>Darmowa dostawa od 200 zł</span></div>
+  <div class="baner-dot"></div>
+  <div class="baner-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Wysyłka w 24h</span></div>
+  <div class="baner-dot"></div>
+  <div class="baner-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Bezpieczne płatności</span></div>
+  <button class="baner-close" onclick="closeBaner()" title="Zamknij">✕</button>
+</div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="goHome()">NEXAGEN</a>
+    <ul class="nav-links">
+      <li><a href="#" class="active" id="nl-home" onclick="goHome();setNav(this)">Strona główna</a></li>
+      <li><a href="#shop" id="nl-shop" onclick="goShop();setNav(this)">Sklep</a></li>
+      <li><a href="#" id="nl-about" onclick="showOnas();setNav(this)">O nas</a></li>
+      <li><a href="#" id="nl-opinie" onclick="showOpinie();setNav(this)">Opinie</a></li>
+      <li><a href="#" id="nl-faq" onclick="showFaq();setNav(this)">FAQ</a></li>
+      <li><a href="#" id="nl-kalk" onclick="showKalk();setNav(this)">Kalkulator</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="focusSearch()" title="Search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-btn" onclick="openCart()" title="Cart">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cart-badge"></span>
+      </button>
+      <button class="nav-btn" onclick="showWL()" title="Favorites">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge" id="fav-badge"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN VIEW ═══════════ -->
+<div id="main-view">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Peptydy Badawcze Klasy Premium</div>
+      <h1 class="hero-h1">Zoptymalizuj<br><span class="gtext">Swój Organizm</span></h1>
+      <p class="hero-sub">Peptydy o czystości 99%, potwierdzonej badaniami laboratoryjnymi. Realne efekty. Zero kompromisów.</p>
+      <div class="hero-cta">
+        <button class="btn btn-p" onclick="goShop()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Kup Teraz
+        </button>
+        <button class="btn btn-s" onclick="goShop()">
+          Przeglądaj Kategorie
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH & FILTERS -->
+  <section class="search-sec" id="shop">
+    <div class="cnt">
+      <div class="search-wrap">
+        <div class="search-bar">
+          <svg class="s-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="s-input" class="s-input" type="text" placeholder="Szukaj produktów…" oninput="doFilter()" />
+          <button class="s-go" onclick="doFilter()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+        </div>
+        <div class="filters">
+          <span class="f-label">Filtruj</span>
+          <button class="chip on" data-f="all" onclick="setFilter('all',this)">Wszystkie</button>
+          <button class="chip" data-f="featured" onclick="setFilter('featured',this)">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Polecane
+          </button>
+          <button class="chip" data-f="new" onclick="setFilter('new',this)">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Nowości
+          </button>
+          <select class="fsel" id="f-cat" onchange="doFilter()">
+            <option value="">Wszystkie Kategorie</option>
+            <option value="redukcja">Redukcja</option>
+            <option value="masa">Masa</option>
+            <option value="umysl">Umysł</option>
+            <option value="regeneracja">Regeneracja</option>
+            <option value="skincare">Skincare</option>
+          </select>
+          <select class="fsel" id="f-price" onchange="doFilter()">
+            <option value="">Zakres cen</option>
+            <option value="0-50">Poniżej 50 zł</option>
+            <option value="50-100">50 – 100 zł</option>
+            <option value="100-250">100 – 250 zł</option>
+            <option value="250+">250+ zł</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="prod-sec" id="products">
+    <div class="cnt">
+      <div class="sec-head">
+        <span class="sec-label">Katalog</span>
+        <h2 class="sec-title">Nasze Produkty</h2>
+        <p class="sec-sub">Starannie dobrana kolekcja produktów premium, regularnie aktualizowana.</p>
+      </div>
+      <div class="grid" id="prod-grid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="cnt">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="#" onclick="goHome()">NEXAGEN</a>
+          <p class="footer-desc">Sklep premium dla bezpośrednich klientów. Produkty wysokiej jakości, płynne doświadczenie zakupowe.</p>
+        </div>
+        <div>
+          <p class="fh">Sklep</p>
+          <ul class="flinks">
+            <li><a href="#" onclick="goShop()">Wszystkie Produkty</a></li>
+            <li><a href="#" onclick="setFilter('new',document.querySelector('[data-f=new]'));goShop()">Nowości</a></li>
+            <li><a href="#" onclick="setFilter('featured',document.querySelector('[data-f=featured]'));goShop()">Polecane</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fh">Wsparcie</p>
+          <ul class="flinks">
+            <li><a href="#">Kontakt</a></li>
+            <li><a href="#">Dostawa</a></li>
+            <li><a href="#">Zwroty</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fh">Prawne</p>
+          <ul class="flinks">
+            <li><a href="#" onclick="showPolityka()">Polityka Prywatności</a></li>
+            <li><a href="#">Warunki Użytkowania</a></li>
+            <li><a href="#">Pliki Cookie</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <span class="fcopy">© 2026 NEXAGEN. Wszelkie prawa zastrzeżone.</span>
+        <span class="fcopy">Stworzony dla zakupów premium.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════ WISHLIST VIEW ═══════════ -->
+<div id="wl-view">
+  <div class="cnt">
+    <div class="sec-head">
+      <span class="sec-label">Zapisane</span>
+      <h2 class="sec-title">Twoje Ulubione</h2>
+    </div>
+    <div class="grid" id="wl-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ OPINIE VIEW ═══════════ -->
+<div id="opinie-view">
+  <div class="cnt">
+    <div class="sec-head">
+      <span class="sec-label">Społeczność</span>
+      <h2 class="sec-title">Opinie Klientów</h2>
+      <p class="sec-sub">Co mówią osoby, które już zaufały naszemu sklepowi.</p>
+    </div>
+
+    <div class="opinie-hero">
+      <div class="opinie-score-wrap">
+        <div class="opinie-score-num">4.1</div>
+        <div class="opinie-score-stars"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="21" height="21" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="21" height="21" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="21" height="21" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="21" height="21" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div class="opinie-score-count">na podstawie 10 opinii</div>
+      </div>
+      <div class="opinie-bars">
+        <div class="bar-row"><span class="bar-label">5 gwiazdek</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="bar-pct">60%</span></div>
+        <div class="bar-row"><span class="bar-label">4 gwiazdki</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="bar-pct">10%</span></div>
+        <div class="bar-row"><span class="bar-label">3 gwiazdki</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span class="bar-pct">20%</span></div>
+        <div class="bar-row"><span class="bar-label">2 gwiazdki</span><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><span class="bar-pct">0%</span></div>
+        <div class="bar-row"><span class="bar-label">1 gwiazdka</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="bar-pct">10%</span></div>
+      </div>
+    </div>
+
+    <div class="review-grid">
+      <div class="rcard" style="animation-delay:.05s">
+        <div class="rcard-top"><div class="rcard-avatar">M</div><div class="rcard-meta"><div class="rcard-name">Mateusz K.</div><div class="rcard-date">12 maja 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Absolutnie rewelacyjny produkt. Jakość wykonania przeszła moje oczekiwania — widać, że twórcy zadbali o każdy detal. Na pewno wrócę po więcej!</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+      <div class="rcard" style="animation-delay:.1s">
+        <div class="rcard-top"><div class="rcard-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">M</div><div class="rcard-meta"><div class="rcard-name">Michał W.</div><div class="rcard-date">8 maja 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Zamawiałem pierwszy raz i jestem zachwycony. Dostawa błyskawiczna, produkt zapakowany z klasą. Już poleciłem wszystkim znajomym. Rewelacja!</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+      <div class="rcard" style="animation-delay:.15s">
+        <div class="rcard-top"><div class="rcard-avatar" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">P</div><div class="rcard-meta"><div class="rcard-name">Piotr R.</div><div class="rcard-date">3 maja 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Używam od miesiąca i widzę realne efekty. Warto każdej złotówki. Obsługa klienta na najwyższym poziomie — szybka odpowiedź, pełen profesjonalizm.</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+      <div class="rcard" style="animation-delay:.2s">
+        <div class="rcard-top"><div class="rcard-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">K</div><div class="rcard-meta"><div class="rcard-name">Krzysztof T.</div><div class="rcard-date">29 kwietnia 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Produkt zgodny z opisem, a nawet lepszy niż się spodziewałem. Opakowanie naprawdę premium. Zdecydowanie 5 gwiazdek bez zastanowienia.</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+      <div class="rcard" style="animation-delay:.25s">
+        <div class="rcard-top"><div class="rcard-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4)">D</div><div class="rcard-meta"><div class="rcard-name">Dawid L.</div><div class="rcard-date">22 kwietnia 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Produkt jest okej, ale spodziewałem się więcej po tej cenie. Efekty pojawiły się późno — dopiero po 6 tygodniach. Dostawa sprawna, opakowanie dobre, ale sam produkt nie powala.</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+      <div class="rcard" style="animation-delay:.3s">
+        <div class="rcard-top"><div class="rcard-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">M</div><div class="rcard-meta"><div class="rcard-name">Monika S.</div><div class="rcard-date">18 kwietnia 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Bardzo dobry produkt, minimalnie przeszacowany, ale jakość naprawdę robi wrażenie. Efekty widoczne szybciej niż się spodziewałam. Polecam!</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+      <div class="rcard" style="animation-delay:.35s">
+        <div class="rcard-top"><div class="rcard-avatar" style="background:linear-gradient(135deg,#3b82f6,#6366f1)">T</div><div class="rcard-meta"><div class="rcard-name">Tomasz B.</div><div class="rcard-date">14 kwietnia 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Już trzecie zamówienie i za każdym razem jestem mile zaskoczony. Konsystencja produktu i efekty mówią same za siebie. TOP sklep w Polsce.</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+      <div class="rcard" style="animation-delay:.4s">
+        <div class="rcard-top"><div class="rcard-avatar" style="background:linear-gradient(135deg,#f43f5e,#f59e0b)">S</div><div class="rcard-meta"><div class="rcard-name">Szymon P.</div><div class="rcard-date">9 kwietnia 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Średnie odczucia. Sklep działa sprawnie i obsługa odpowiedziała szybko, ale sam produkt nie spełnił moich oczekiwań. Może to kwestia indywidualnej reakcji, ale liczyłem na więcej.</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+      <div class="rcard" style="animation-delay:.45s">
+        <div class="rcard-top"><div class="rcard-avatar" style="background:linear-gradient(135deg,#10b981,#3b82f6)">R</div><div class="rcard-meta"><div class="rcard-name">Radosław M.</div><div class="rcard-date">5 kwietnia 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="rgba(255,255,255,.12)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Bardzo rozczarowany. Zamówienie dotarło po 5 dniach mimo obietnicy 24h, a produkt wyglądał inaczej niż na zdjęciach. Reklamacja odrzucona bez konkretnego uzasadnienia. Nie polecam i nie wrócę.</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+      <div class="rcard" style="animation-delay:.5s">
+        <div class="rcard-top"><div class="rcard-avatar" style="background:linear-gradient(135deg,#a78bfa,#06b6d4)">B</div><div class="rcard-meta"><div class="rcard-name">Bartosz N.</div><div class="rcard-date">1 kwietnia 2026</div></div><div class="rcard-stars"><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="star-svg" width="13" height="13" viewBox="0 0 24 24" fill="#fbbf24" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+        <p class="rcard-text">Zakochałem się w tym produkcie od pierwszego użycia. Używam codziennie i nie wyobrażam sobie bez niego porannej rutyny. Mega polecam, naprawdę robi różnicę!</p>
+        <span class="rcard-product">✦ Reta</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ O NAS VIEW ═══════════ -->
+<div id="onas-view">
+  <div class="cnt">
+    <div class="onas-hero">
+      <div class="onas-hero-text">
+        <span class="sec-label">Nasza historia</span>
+        <h2>Nauka w służbie <span class="gtext">Twojego ciała</span></h2>
+        <p>Zaczęliśmy jako grupa pasjonatów biohackingu, którzy na własnej skórze przekonali się o sile peptydów. Frustrowała nas niska jakość produktów na rynku, brak rzetelnych informacji i nieprzejrzyste składy. Postanowiliśmy to zmienić.</p>
+        <p>Dziś dostarczamy najwyższej czystości peptydy badawcze bezpośrednio do klientów w Polsce i Europie. Każda partia jest testowana pod kątem czystości i zgodności ze specyfikacją. Zero kompromisów.</p>
+      </div>
+      <div class="onas-hero-visual"><svg class="onas-molecule-visual" width="140" height="140" viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="12" rx="26" ry="8" stroke="#6366f1" stroke-width="2" opacity=".6"/><ellipse cx="50" cy="32" rx="26" ry="8" stroke="#8b5cf6" stroke-width="1.5" opacity=".45"/><ellipse cx="50" cy="52" rx="26" ry="8" stroke="#6366f1" stroke-width="1.5" opacity=".45"/><ellipse cx="50" cy="72" rx="26" ry="8" stroke="#8b5cf6" stroke-width="1.5" opacity=".4"/><ellipse cx="50" cy="88" rx="26" ry="8" stroke="#93c5fd" stroke-width="2" opacity=".35"/><line x1="24" y1="12" x2="24" y2="88" stroke="#6366f1" stroke-width="1.5" opacity=".25"/><line x1="76" y1="12" x2="76" y2="88" stroke="#8b5cf6" stroke-width="1.5" opacity=".25"/><circle cx="24" cy="12" r="4" fill="#3b82f6" opacity=".75"/><circle cx="76" cy="12" r="4" fill="#93c5fd" opacity=".75"/><circle cx="24" cy="32" r="3" fill="#2563eb" opacity=".6"/><circle cx="76" cy="32" r="3" fill="#3b82f6" opacity=".6"/><circle cx="24" cy="52" r="3" fill="#3b82f6" opacity=".55"/><circle cx="76" cy="52" r="3" fill="#2563eb" opacity=".55"/><circle cx="24" cy="72" r="3" fill="#93c5fd" opacity=".5"/><circle cx="76" cy="72" r="3" fill="#3b82f6" opacity=".5"/><circle cx="24" cy="88" r="4" fill="#2563eb" opacity=".45"/><circle cx="76" cy="88" r="4" fill="#93c5fd" opacity=".45"/></svg></div>
+    </div>
+    <div class="onas-stats">
+      <div class="stat-card" style="animation-delay:.05s"><div class="stat-num">2500+</div><div class="stat-label">Zadowolonych klientów</div></div>
+      <div class="stat-card" style="animation-delay:.1s"><div class="stat-num">99%</div><div class="stat-label">Czystość peptydów</div></div>
+      <div class="stat-card" style="animation-delay:.15s"><div class="stat-num">24h</div><div class="stat-label">Czas realizacji</div></div>
+      <div class="stat-card" style="animation-delay:.2s"><div class="stat-num">3 lata</div><div class="stat-label">Na rynku</div></div>
+    </div>
+    <div class="onas-values">
+      <h3>Co nas wyróżnia</h3>
+      <div class="values-grid">
+        <div class="val-card"><div class="val-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M8 3 4 9l1 9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l1-9-4-6"/><path d="M6.5 9h11"/></svg></div><div class="val-title">Jakość potwierdzona badaniami</div><div class="val-text">Każda partia produktów przechodzi niezależne testy laboratoryjne (HPLC). Certyfikaty analizy dostępne na życzenie. Wiemy co sprzedajemy — i możemy to udowodnić.</div></div>
+        <div class="val-card"><div class="val-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><div class="val-title">Dyskretna wysyłka</div><div class="val-text">Neutralne opakowanie bez żadnych oznaczeń sugerujących zawartość. Paczki wysyłamy z Polski w ciągu 24 godzin od złożenia zamówienia, z numerem śledzenia na każdy etap.</div></div>
+        <div class="val-card"><div class="val-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="val-title">Wiedza i wsparcie</div><div class="val-text">Nie jesteśmy tylko sklepem. Oferujemy rzetelne informacje o protokołach, dawkowaniu i łączeniu peptydów. Nasz zespół odpowiada na pytania i pomoże dobrać właściwy produkt.</div></div>
+        <div class="val-card"><div class="val-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></svg></div><div class="val-title">Czystość składu</div><div class="val-text">Żadnych wypełniaczy, zbędnych dodatków ani zanieczyszczeń. Wyłącznie liofilizowany peptyd i woda. Prostota składu to gwarancja skuteczności i bezpieczeństwa.</div></div>
+        <div class="val-card"><div class="val-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="val-title">Bezpieczeństwo przede wszystkim</div><div class="val-text">Edukujemy klientów o odpowiedzialnym stosowaniu. Zachęcamy do konsultacji lekarskich i regularnych badań krwi. Zależy nam na Twoim długoterminowym zdrowiu, nie tylko sprzedaży.</div></div>
+        <div class="val-card"><div class="val-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></div><div class="val-title">Łatwe zwroty</div><div class="val-text">Jeśli z jakiegokolwiek powodu nie jesteś zadowolony z zamówienia — skontaktuj się z nami w ciągu 14 dni. Rozwiążemy problem szybko i bez zbędnych pytań.</div></div>
+      </div>
+    </div>
+    <div class="onas-cta">
+      <h3>Gotowy na <span class="gtext">kolejny poziom?</span></h3>
+      <p>Dołącz do tysięcy klientów, którzy już odkryli potencjał peptydów. Przeglądaj nasz katalog i znajdź produkt dopasowany do Twoich celów.</p>
+      <div class="onas-cta-btns">
+        <button class="btn btn-p" onclick="goShop()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Przeglądaj Produkty
+        </button>
+        <button class="btn btn-s" onclick="showFaq();setNav(document.getElementById('nl-faq'))">Czytaj FAQ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ POLITYKA VIEW ═══════════ -->
+<div id="polityka-view">
+  <div class="cnt">
+    <div class="sec-head">
+      <span class="sec-label">Dokumenty</span>
+      <h2 class="sec-title">Polityka Prywatności</h2>
+      <p class="sec-sub">Dbamy o Twoje dane osobowe i przejrzystość ich przetwarzania.</p>
+    </div>
+    <div class="polityka-wrap">
+      <div class="polityka-updated"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Ostatnia aktualizacja: 1 stycznia 2026</div>
+      <div class="polityka-section"><h3>1. Administrator danych osobowych</h3><p>Administratorem Twoich danych osobowych jest <strong>NEXAGEN</strong> z siedzibą w Polsce. W sprawach dotyczących ochrony danych osobowych możesz skontaktować się z nami za pośrednictwem formularza kontaktowego dostępnego na stronie lub pod adresem e-mail podanym w stopce sklepu.</p></div>
+      <div class="polityka-section"><h3>2. Jakie dane zbieramy</h3><p>W zależności od sposobu korzystania z serwisu możemy przetwarzać następujące dane:</p><ul><li><strong>Dane identyfikacyjne:</strong> imię, nazwisko, adres e-mail</li><li><strong>Dane adresowe:</strong> adres dostawy, kod pocztowy, miejscowość</li><li><strong>Dane transakcyjne:</strong> historia zamówień, wartość zakupów</li><li><strong>Dane techniczne:</strong> adres IP, typ przeglądarki, system operacyjny, dane o aktywności na stronie</li><li><strong>Dane z plików cookie:</strong> preferencje użytkownika, sesja zakupowa</li></ul></div>
+      <div class="polityka-section"><h3>3. Cel i podstawa przetwarzania danych</h3><p>Twoje dane przetwarzamy wyłącznie w określonych celach i na konkretnych podstawach prawnych:</p><ul><li><strong>Realizacja zamówienia</strong> — art. 6 ust. 1 lit. b RODO (wykonanie umowy)</li><li><strong>Obsługa reklamacji i zwrotów</strong> — art. 6 ust. 1 lit. b i c RODO</li><li><strong>Wypełnienie obowiązków podatkowych i rachunkowych</strong> — art. 6 ust. 1 lit. c RODO</li><li><strong>Marketing bezpośredni</strong> — art. 6 ust. 1 lit. a RODO (zgoda) lub lit. f (prawnie uzasadniony interes)</li><li><strong>Analityka i poprawa jakości serwisu</strong> — art. 6 ust. 1 lit. f RODO</li></ul></div>
+      <div class="polityka-section"><h3>4. Pliki cookie</h3><p>Nasza strona używa plików cookie. Wykorzystujemy cookie niezbędne, funkcjonalne i analityczne. Możesz zarządzać nimi w ustawieniach przeglądarki.</p></div>
+      <div class="polityka-section"><h3>5. Okres przechowywania danych</h3><ul><li>Dane zamówień — przez <strong>5 lat</strong> od końca roku, w którym złożono zamówienie</li><li>Dane konta użytkownika — do czasu usunięcia lub <strong>3 lata</strong> od ostatniej aktywności</li><li>Dane marketingowe — do czasu cofnięcia zgody</li><li>Dane techniczne (logi) — przez <strong>12 miesięcy</strong></li></ul></div>
+      <div class="polityka-section"><h3>6. Twoje prawa</h3><p>Na mocy RODO przysługują Ci prawa dostępu, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych, sprzeciwu i cofnięcia zgody. Skontaktuj się z nami — odpowiemy w ciągu <strong>30 dni</strong>.</p></div>
+      <div class="polityka-section"><h3>7. Udostępnianie danych osobom trzecim</h3><p>Nie sprzedajemy Twoich danych. Udostępniamy je wyłącznie firmom kurierskim, operatorom płatności, dostawcom usług IT i organom państwowym gdy wymaga tego prawo.</p></div>
+      <div class="polityka-section"><h3>8. Bezpieczeństwo danych</h3><p>Stosujemy odpowiednie środki techniczne i organizacyjne chroniące Twoje dane przed nieuprawnionym dostępem, utratą lub zniszczeniem.</p></div>
+      <div class="polityka-section"><h3>9. Skargi do organu nadzorczego</h3><p>Masz prawo złożyć skargę do <strong>Prezesa UODO</strong>, ul. Stawki 2, 00-193 Warszawa.</p></div>
+      <div class="polityka-section"><h3>10. Zmiany Polityki Prywatności</h3><p>Zastrzegamy sobie prawo do zmiany niniejszej Polityki. O istotnych zmianach poinformujemy poprzez komunikat na stronie lub wiadomość e-mail.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ FAQ VIEW ═══════════ -->
+<div id="faq-view">
+  <div class="cnt">
+    <div class="sec-head">
+      <span class="sec-label">Wiedza</span>
+      <h2 class="sec-title">Najczęstsze Pytania</h2>
+      <p class="sec-sub">Wszystko co chcesz wiedzieć o peptydach — w jednym miejscu.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Czym właściwie są peptydy?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Peptydy to <strong>krótkie łańcuchy aminokwasów</strong> — cegiełek, z których zbudowane są białka. Naturalnie występują w organizmie i pełnią rolę sygnalizatorów biologicznych: regulują produkcję hormonów, stymulują regenerację tkanek, wpływają na metabolizm i funkcje układu nerwowego.</div></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Jak stosować peptydy — doustnie czy iniekcyjnie?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Większość peptydów dostępnych w naszym sklepie przeznaczona jest do <strong>podania podskórnego lub domięśniowego</strong> za pomocą cienkiej igły insulinowej. Niektóre dostępne są też w formie doustnej lub donosowej, jednak biodostępność tej drogi jest zazwyczaj niższa.</div></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Jakie efekty można osiągnąć stosując peptydy?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Efekty zależą od rodzaju peptydu i celu stosowania. Najczęściej: <strong>przyspieszenie regeneracji mięśni i ścięgien</strong>, poprawa jakości snu, wzrost poziomu hormonu wzrostu, redukcja tkanki tłuszczowej, zwiększenie libido oraz poprawa kondycji skóry. Rezultaty widoczne zazwyczaj po 4–8 tygodniach.</div></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Jak długo powinna trwać kuracja peptydami?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Standardowa kuracja trwa od <strong>8 do 16 tygodni</strong>, po których zaleca się przerwę trwającą minimum połowę czasu stosowania. Przykładowo: 12 tygodni kuracji = 6 tygodni przerwy.</div></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Czy peptydy są bezpieczne i legalne?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Peptydy oferowane w naszym sklepie są <strong>przeznaczone wyłącznie do celów badawczych</strong>. Przed rozpoczęciem stosowania zalecamy konsultację z lekarzem oraz wykonanie podstawowych badań krwi.</div></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Jak prawidłowo przechowywać peptydy?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Peptydy w formie liofilizowanego proszku należy przechowywać w <strong>lodówce (2–8°C)</strong>, z dala od światła. Po rekonstytucji gotowy roztwór zachowuje stabilność przez <strong>14–30 dni w lodówce</strong> lub do 6 miesięcy w zamrażarce.</div></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Jak rekonstytuować peptydy?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Do rekonstytucji używaj wyłącznie <strong>wody bakteriostatycznej</strong>. Wstrzykuj wodę powoli po ściance fiolki. Standardowo: do 2 mg peptydu dodaj 1–2 ml wody. Przykład: 2 mg / 2 ml = 1 mg/ml = 100 mcg na każde 10 jednostek na strzykawce U-100.</div></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Czy można łączyć kilka peptydów jednocześnie?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Tak — tzw. <strong>stackowanie peptydów</strong> jest popularne i często synergistyczne. Klasyczne połączenia to np. GHRP-2/6 z CJC-1295, BPC-157 z TB-500 czy Ipamorelin z Mod GRF 1-29. Ważne jest dawkowanie każdego komponentu z osobna i obserwowanie reakcji organizmu.</div></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Jaka jest różnica między peptydami a sterydami anabolicznymi?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Sterydy anaboliczne to <strong>syntetyczne pochodne testosteronu</strong> — bezpośrednio wiążą się z receptorami androgenowymi i mogą powodować szereg skutków ubocznych. Peptydy natomiast działają pośrednio — <strong>stymulują organizm do własnej produkcji</strong> hormonów, zachowując znacznie lepszy profil bezpieczeństwa.</div></div></div>
+      <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-q">Jak szybko zostanie zrealizowane zamówienie?<div class="faq-arrow">▼</div></div><div class="faq-a"><div class="faq-a-inner">Zamówienia złożone do <strong>godziny 14:00 w dni robocze</strong> wysyłamy tego samego dnia. Standardowy czas dostawy na terenie Polski wynosi <strong>1–2 dni robocze</strong>. O każdym etapie realizacji informujemy mailowo z numerem śledzenia przesyłki.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ KALKULATOR VIEW ═══════════ -->
+<div id="kalk-view">
+  <div class="kalk-hero">
+    <div class="kalk-hero-bg"></div>
+    <div class="kalk-hero-inner">
+      <div class="kalk-hero-text">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Narzędzia</div>
+        <h1>Kalkulator<br><span class="gtext">Dawkowania</span></h1>
+        <p>Podaj ilość peptydu, objętość wody i pożądaną dawkę — kalkulator natychmiast wyliczy jednostki na strzykawce U-100.</p>
+        <div class="kalk-hero-badge">
+          <div class="kalk-badge-item"><span class="kalk-badge-dot"></span>Strzykawka U-100</div>
+          <div class="kalk-badge-item"><span class="kalk-badge-dot"></span>Przelicznik mcg → jedn.</div>
+          <div class="kalk-badge-item"><span class="kalk-badge-dot"></span>Ilość dawek z flakoniku</div>
+        </div>
+      </div>
+      <div class="kalk-hero-visual"><svg class="kalk-hero-ico" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M8 3 4 9l1 9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2l1-9-4-6"/><path d="M6.5 9h11"/><circle cx="9" cy="15" r="1" fill="#93c5fd"/><circle cx="14" cy="13" r="1" fill="#3b82f6"/><circle cx="15" cy="17" r="0.8" fill="#93c5fd"/></svg></div>
+    </div>
+  </div>
+  <div class="kalk-body">
+    <div class="kalk-main">
+      <div class="kalk-syr-panel">
+        <div class="kalk-syr-q">Jaki jest rozmiar Twojej strzykawki?</div>
+        <div class="kalk-syr-cards">
+          <button class="kalk-syr-card sel" onclick="kSelectSyr(0.3,this)">
+            <span class="kalk-syr-vol">0.3 ml</span>
+            <img src="strzykawka.png" class="kalk-syr-img" alt="strzykawka 0.3ml" />
+          </button>
+          <button class="kalk-syr-card" onclick="kSelectSyr(0.5,this)">
+            <span class="kalk-syr-vol">0.5 ml</span>
+            <img src="strzykawka.png" class="kalk-syr-img" alt="strzykawka 0.5ml" />
+          </button>
+          <button class="kalk-syr-card" onclick="kSelectSyr(1.0,this)">
+            <span class="kalk-syr-vol">1.0 ml</span>
+            <img src="strzykawka.png" class="kalk-syr-img" alt="strzykawka 1.0ml" />
+          </button>
+        </div>
+      </div>
+      <div class="kalk-opts-panel">
+        <div class="kalk-opt-group">
+          <div class="kalk-opt-row"><img src="ilosc.png" class="kalk-opt-photo" alt="fiolka" /><div class="kalk-opt-title">Ilość peptydu we flakoniku</div></div>
+          <div class="kalk-opt-btns">
+            <button class="kalk-opt-btn sel" onclick="kSelectOpt('vial',5,this)">5 mg</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('vial',10,this)">10 mg</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('vial',15,this)">15 mg</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('vial','other',this)">Inne</button>
+            <input class="kalk-opt-other-inp" id="vial-other" type="number" min="0.1" step="0.1" placeholder="mg" oninput="kOtherChange('vial',this)" />
+          </div>
+        </div>
+        <div class="kalk-opt-group">
+          <div class="kalk-opt-row"><img src="woda.png" class="kalk-opt-photo" alt="woda bakteriostatyczna" /><div class="kalk-opt-title">Ile wody bakteriostatycznej dodajesz?</div></div>
+          <div class="kalk-opt-btns">
+            <button class="kalk-opt-btn sel" onclick="kSelectOpt('water',1,this)">1 ml</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('water',2,this)">2 ml</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('water',3,this)">3 ml</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('water',5,this)">5 ml</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('water','other',this)">Inne</button>
+            <input class="kalk-opt-other-inp" id="water-other" type="number" min="0.1" step="0.1" placeholder="ml" oninput="kOtherChange('water',this)" />
+          </div>
+        </div>
+        <div class="kalk-opt-group">
+          <div class="kalk-opt-title" style="margin-bottom:12px">Jaka dawka peptydu w jednym zastrzyku?</div>
+          <div class="kalk-opt-btns">
+            <button class="kalk-opt-btn sel" onclick="kSelectOpt('dose',50,this)">50 mcg</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('dose',100,this)">100 mcg</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('dose',250,this)">250 mcg</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('dose',500,this)">500 mcg</button>
+            <button class="kalk-opt-btn" onclick="kSelectOpt('dose','other',this)">Inne</button>
+            <input class="kalk-opt-other-inp" id="dose-other" type="number" min="1" step="1" placeholder="mcg" oninput="kOtherChange('dose',this)" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="kalk-ruler-sec">
+      <div id="kalk-ruler-sentence" class="kalk-ruler-sentence">
+        <span class="kalk-ruler-empty-msg">Wybierz opcje powyżej, aby zobaczyć wynik</span>
+      </div>
+      <div class="kalk-ruler-outer">
+        <div class="kalk-ruler-track">
+          <div class="kalk-ruler-fill" id="kalk-ruler-fill" style="width:0%"></div>
+          <div class="kalk-ruler-ticks" id="kalk-ruler-ticks"></div>
+        </div>
+        <div class="kalk-ruler-lbls" id="kalk-ruler-lbls"></div>
+      </div>
+      <div id="kalk-ruler-alert"></div>
+    </div>
+    <div class="kalk-timeline">
+      <div class="kalk-tl-head"><span class="sec-label">Protokół</span><h3>Jak rekonstytuować peptydy?</h3></div>
+      <div class="kalk-tl-grid">
+        <div class="ktl"><div class="ktl-num">1</div><div class="ktl-title">Przygotuj wodę</div><div class="ktl-text">Użyj wody bakteriostatycznej lub sterylnej wody do iniekcji. Nigdy kranówki ani destylowanej.</div></div>
+        <div class="ktl"><div class="ktl-num">2</div><div class="ktl-title">Wstrzyknij po ściance</div><div class="ktl-text">Igłę skieruj na ściankę fiolki — nie bezpośrednio na proszek. Woda powinna spływać powoli po szkle.</div></div>
+        <div class="ktl"><div class="ktl-num">3</div><div class="ktl-title">Obracaj, nie wstrząsaj</div><div class="ktl-text">Delikatnie obracaj fiolkę między palcami. Wstrząsanie degraduje strukturę peptydu.</div></div>
+        <div class="ktl"><div class="ktl-num">4</div><div class="ktl-title">Nabierz strzykawką</div><div class="ktl-text">Używaj strzykawki insulinowej U-100. Odkażaj korek spirytusem. Przechowuj w lodówce 2–8°C.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="checkout-view" style="display:none"></div>
+
+<!-- ═══════════ CART DRAWER ═══════════ -->
+<div class="drw-bg" id="drw-bg" onclick="closeCart()"></div>
+<div class="drw" id="drw">
+  <div class="drw-head">
+    <span class="drw-title">Koszyk</span>
+    <button class="drw-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="drw-body" id="drw-body"></div>
+  <div class="drw-foot">
+    <div class="ship-prog" id="ship-prog">
+      <p class="ship-prog-msg" id="ship-prog-msg">Dodaj 200,00 zł do darmowej dostawy</p>
+      <div class="ship-prog-track">
+        <div class="ship-prog-fill" id="ship-prog-fill"></div>
+      </div>
+    </div>
+    <div class="sum-row"><span class="lbl">Suma częściowa</span><span class="val" id="s-sub">0,00 zł</span></div>
+    <div class="sum-row"><span class="lbl">Dostawa</span><span class="val" id="s-ship">0,00 zł</span></div>
+    <div class="sum-row"><span class="lbl">Podatek (8%)</span><span class="val" id="s-tax">0,00 zł</span></div>
+    <div class="sum-div"></div>
+    <div class="sum-row sum-total"><span class="lbl">Łącznie</span><span class="val" id="s-total">0,00 zł</span></div>
+    <div style="margin-top:14px;padding:13px 16px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:12px;text-align:center;font-size:13px;color:var(--t2);line-height:1.5">
+      🔒 <strong style="color:var(--t1)">Płatności wkrótce</strong><br>Bramka Shopify w przygotowaniu
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PRODUCT MODAL ═══════════ -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal">
+    <div class="modal-grid">
+      <div class="mgallery">
+        <div class="gal-main" id="gal-main"></div>
+        <div class="gal-thumbs">
+          <div class="gal-thumb on">1</div>
+          <div class="gal-thumb">2</div>
+          <div class="gal-thumb">3</div>
+          <div class="gal-thumb">4</div>
+        </div>
+      </div>
+      <div class="minfo" id="minfo">
+        <button class="mclose" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ COMPARE BAR ═══════════ -->
+<div class="cmp-bar" id="cmp-bar">
+  <div class="cmp-bar-items">
+    <div class="cmp-bar-slot" id="cmp-slot-0"></div>
+    <div class="cmp-bar-slot" id="cmp-slot-1"></div>
+    <div class="cmp-bar-slot" id="cmp-slot-2"></div>
+  </div>
+  <div class="cmp-bar-sep"></div>
+  <div class="cmp-bar-label">Porównaj <strong id="cmp-count">0</strong>/3</div>
+  <div style="display:flex;gap:8px;flex-shrink:0">
+    <button class="btn btn-s btn-sm" onclick="clearCompare()">Wyczyść</button>
+    <button class="btn btn-p btn-sm" id="cmp-open-btn" onclick="openComparison()" style="opacity:.5;pointer-events:none">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Porównaj
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════ COMPARE MODAL ═══════════ -->
+<div class="cmp-modal-bg" id="cmp-modal-bg">
+  <div class="cmp-modal">
+    <div class="cmp-modal-head">
+      <div class="cmp-modal-title">Porównanie Produktów</div>
+      <button class="cmp-close" onclick="closeComparison()">✕</button>
+    </div>
+    <div id="cmp-table-wrap"></div>
+  </div>
+</div>
+
+<!-- ═══════════ COOKIES ═══════════ -->
+<div class="cookie-bar" id="cookie-bar">
+  <div class="cookie-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+  <div class="cookie-text">
+    <p>Ta strona używa plików cookie w celu zapewnienia najlepszej jakości usług. Korzystając ze strony, zgadzasz się na ich użycie zgodnie z naszą <a href="#" onclick="acceptCookies();showPolityka()">Polityką Prywatności</a>.</p>
+  </div>
+  <div class="cookie-btns">
+    <button class="btn btn-s btn-sm" onclick="rejectCookies()">Odrzuć</button>
+    <button class="btn btn-p btn-sm" onclick="acceptCookies()">Akceptuję</button>
+  </div>
+</div>
+
+<!-- ═══════════ NOTIFICATIONS ═══════════ -->
+<div id="notifs"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
