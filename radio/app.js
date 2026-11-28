@@ -6,31 +6,31 @@ const $ = (sel, el = document) => el.querySelector(sel);
 
 // [nazwa, kolor, krótka etykieta na gęstym kole]
 const DEFAULT_STATIONS = [
-  ['Cocoteo FM', '#ff3d9a', 'Cocoteo'],
-  ['Back Country Radio', '#f2a33a', 'Back Country'],
-  ['AfroBank FM', '#2ee6a0', 'AfroBank'],
+  ['Cocoteo FM', '#ff3d9a', 'COCO'],
+  ['Back Country Radio', '#f2a33a', 'BCR'],
+  ['AfroBank FM', '#2ee6a0', 'AFRO'],
   ['The Chamber 106.6', '#a45cff', '106.6'],
-  ['Flash FM', '#28d7ff', 'Flash'],
-  ['Dirty South Classics', '#ff6a2b', 'Dirty South'],
+  ['Flash FM', '#28d7ff', 'FLASH'],
+  ['Dirty South Classics', '#ff6a2b', 'DSC'],
   // Pozostałe stacje z gry (dodane w wersji 2)
-  ['CircoLoco Records Radio', '#ff4fd8', 'Circo Loco'],
+  ['CircoLoco Records Radio', '#ff4fd8', 'CIRCO'],
   ['Emotion 98.3', '#ff7ab6', '98.3'],
-  ['Gloriana Blues Radio', '#3d7bff', 'Blues'],
-  ['Honey FM', '#ffc93c', 'Honey'],
-  ['Kaleidoscope FM', '#b06bff', 'Kaleido'],
-  ['Leonida Jazz Radio', '#d9a55b', 'Jazz'],
-  ['Radio La Ola', '#00c2b8', 'La Ola'],
-  ['Radio On-U', '#7dff6a', 'On-U'],
-  ['Stockyard FM', '#c8763a', 'Stock yard'],
-  ['Symphony FM', '#e8e3f0', 'Symph'],
-  ['The Sniper of La Perle', '#ff4d4d', 'Sniper'],
-  ['The Vault Radio', '#9aa0b4', 'Vault'],
-  ['V-Rock', '#ff3b3b', 'V-Rock'],
+  ['Gloriana Blues Radio', '#3d7bff', 'BLUES'],
+  ['Honey FM', '#ffc93c', 'HONEY'],
+  ['Kaleidoscope FM', '#b06bff', 'KFM'],
+  ['Leonida Jazz Radio', '#d9a55b', 'JAZZ'],
+  ['Radio La Ola', '#00c2b8', 'OLA'],
+  ['Radio On-U', '#7dff6a', 'ON-U'],
+  ['Stockyard FM', '#c8763a', 'STOCK'],
+  ['Symphony FM', '#e8e3f0', 'SYM'],
+  ['The Sniper of La Perle', '#ff4d4d', 'SNIPER'],
+  ['The Vault Radio', '#9aa0b4', 'VAULT'],
+  ['V-Rock', '#ff3b3b', 'V ROCK'],
   ['VCRR', '#ff9f1c', 'VCRR'],
-  ['Vice City FM', '#ff5ec4', 'Vice City'],
-  ['Worldwide FM', '#ffe14d', 'World wide'],
+  ['Vice City FM', '#ff5ec4', 'VC FM'],
+  ['Worldwide FM', '#ffe14d', 'WW FM'],
   ['WKTT', '#9db4c0', 'WKTT'],
-  ['The Wipe', '#5cffd6', 'Wipe']
+  ['The Wipe', '#5cffd6', 'WIPE']
 ];
 const DEFAULTS_VERSION = 2;
 const SHORT_LABELS = new Map(DEFAULT_STATIONS.map(([n, , s]) => [n.toLowerCase(), s]));
@@ -103,7 +103,9 @@ function shortLabel(name) {
   const known = SHORT_LABELS.get(name.toLowerCase());
   if (known) return known;
   const words = name.replace(/^(the|radio)\s+/i, '').replace(/\s+(fm|radio)$/i, '').split(/\s+/).filter(Boolean);
-  return words.slice(0, 2).join(' ') || name;
+  if (!words.length) return name.slice(0, 5).toUpperCase();
+  if (words.length === 1) return words[0].slice(0, 6).toUpperCase();
+  return words.map(w => w[0]).join('').slice(0, 4).toUpperCase(); // inicjały
 }
 
 let toastTimer = null;
@@ -618,33 +620,38 @@ function slots() {
 }
 
 /*
- * Układ koła. Do 14 pozycji: jeden pierścień. Więcej: dwa pierścienie „na zakładkę”
- * (parzyste pozycje na zewnątrz, nieparzyste w środku), żeby ikony były duże.
- * Promienie i pasma są ułamkami średnicy koła (W).
+ * Koło w stylu gry: jeden ciemny pierścień podzielony na segmenty,
+ * w każdym płaski, kolorowy znak stacji. Wybrany segment świeci.
+ * Wymiary to ułamki średnicy koła (W).
  */
+const RING_IN = 0.255;   // wewnętrzny promień pierścienia
+const RING_OUT = 0.5;    // zewnętrzny
+const LABEL_R = 0.38;    // promień, na którym stoją znaki stacji
+
 function wheelLayout(n) {
-  if (n <= 14) {
-    const step = 360 / n;
-    return {
-      dense: false, step, centerR: 0.26,
-      pos: i => ({ angle: i * step, R: 0.39, band: [0.285, 0.5] })
-    };
-  }
-  const outer = Math.ceil(n / 2);
-  const step = 360 / outer;
-  return {
-    dense: true, step, outer, centerR: 0.21,
-    pos: i => (i % 2 === 0
-      ? { angle: (i / 2) * step, R: 0.425, band: [0.355, 0.5] }
-      : { angle: ((i - 1) / 2 + 0.5) * step, R: 0.29, band: [0.22, 0.355] })
-  };
+  const step = 360 / n;
+  return { step, pos: i => ({ angle: i * step }) };
 }
 
-function slotSize(L, W) {
-  if (!L.dense) return Math.max(34, Math.min(W * 0.2, (2 * Math.PI * 0.39 * W / (360 / L.step)) * 0.84, 108));
-  const halfArc = Math.PI * 0.36 * W / L.outer;           // odstęp kątowy sąsiadów zewn./wewn.
-  const diag = Math.hypot(halfArc, (0.425 - 0.29) * W);    // odległość sąsiadów na zakładkę
-  return Math.max(30, Math.min(W * 0.14, diag * 0.92, (2 * Math.PI * 0.29 * W / L.outer) * 0.92));
+function renderWheelLines(n) {
+  let svg = $('#wheel-lines');
+  if (!svg) {
+    svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.id = 'wheel-lines';
+    svg.setAttribute('class', 'wheel-lines');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('aria-hidden', 'true');
+    wheel.insertBefore(svg, $('#wheel-items'));
+  }
+  const step = 360 / n;
+  let lines = '';
+  for (let i = 0; i < n; i++) {
+    const a = ((i * step - step / 2) * Math.PI) / 180;
+    const x1 = 50 + Math.sin(a) * RING_IN * 100, y1 = 50 - Math.cos(a) * RING_IN * 100;
+    const x2 = 50 + Math.sin(a) * (RING_OUT - 0.012) * 100, y2 = 50 - Math.cos(a) * (RING_OUT - 0.012) * 100;
+    lines += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" />`;
+  }
+  svg.innerHTML = `<circle cx="50" cy="50" r="${RING_IN * 100}" class="rim-in" /><circle cx="50" cy="50" r="${(RING_OUT - 0.006) * 100}" class="rim-out" />${lines}`;
 }
 
 function renderWheel() {
@@ -653,28 +660,32 @@ function renderWheel() {
   const box = $('#wheel-items');
   const W = wheel.clientWidth || 360;
   const L = wheelLayout(n);
-  wheel.classList.toggle('dense', L.dense);
-  const s = slotSize(L, W);
+  const arc = (2 * Math.PI * LABEL_R * W) / n;          // szerokość segmentu na promieniu znaku
+  const depth = (RING_OUT - RING_IN) * W;               // głębokość pierścienia
+  const s = Math.max(26, Math.min(arc * 0.9, depth * 0.72, 110));
+  const compact = n > 9;                                // przy wielu stacjach: krótkie znaki
   const activeIdx = state.on ? list.findIndex(x => x.st && x.st.id === state.currentId) : 0;
+  renderWheelLines(n);
   box.innerHTML = list.map((x, i) => {
-    const p = L.pos(i);
-    const a = (p.angle * Math.PI) / 180;
-    const left = 50 + Math.sin(a) * p.R * 100;
-    const top = 50 - Math.cos(a) * p.R * 100;
-    const color = x.off ? '#e8e3f0' : x.st.color;
+    const a = (L.pos(i).angle * Math.PI) / 180;
+    const left = 50 + Math.sin(a) * LABEL_R * 100;
+    const top = 50 - Math.cos(a) * LABEL_R * 100;
+    const color = x.off ? '#f4efff' : x.st.color;
     const cls = ['slot', x.off ? 'off' : '', i === activeIdx ? 'active' : '', i === state.hoverSlot ? 'hover' : '', x.st && !hasPlayable(x.st) ? 'empty' : ''].join(' ');
     let inner;
     if (x.off) inner = '<svg viewBox="0 0 24 24"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0" /></svg>';
     else {
       const lu = logoUrl(x.st);
-      // Na gęstym kole krótka etykieta; pełna nazwa pokazuje się w środku przy wyborze.
-      const text = L.dense || s < 60 ? shortLabel(x.st.name) : x.st.name;
-      const longest = Math.max(3, ...text.split(/\s+/).map(w => w.length));
-      const fs = Math.min(s * (L.dense ? 0.26 : 0.19), (s * 0.74) / (longest * 0.72));
+      const text = (compact ? shortLabel(x.st.name) : x.st.name).replace(/-/g, '\u2011'); // twardy łącznik
+      const words = text.split(/\s+/);
+      // Jednakowa wielkość dla znaków do 5 liter; dłuższe słowa lekko się zmniejszają.
+      const longest = Math.max(compact ? 5 : 2, ...words.map(w => w.replace(/[.\u2011]/g, '').length + (w.match(/[.\u2011]/g) || []).length * 0.4));
+      const lines = Math.min(words.length, compact ? 2 : 3);
+      const fs = Math.min(s * (compact ? 0.42 : 0.22), (s * 1.12) / (longest * 0.68), (s * 0.9) / (lines * 1.02));
       inner = lu ? `<img src="${lu}" alt="">` : `<span class="abbr" style="font-size:${fs.toFixed(1)}px">${esc(text)}</span>`;
     }
     const label = x.off ? 'Wyłącz radio' : x.st.name;
-    return `<div class="${cls}" role="option" aria-label="${esc(label)}" aria-selected="${i === activeIdx}" style="--x:${left}%;--y:${top}%;--s:${s}px;--c:${color};--cs:${hexToRgba(color, 0.45)}">${inner}</div>`;
+    return `<div class="${cls}" role="option" aria-label="${esc(label)}" aria-selected="${i === activeIdx}" style="--x:${left}%;--y:${top}%;--s:${s}px;--c:${color};--cs:${hexToRgba(color, 0.55)}">${inner}</div>`;
   }).join('');
   renderHighlight();
 }
@@ -686,17 +697,12 @@ function renderHighlight() {
   const hl = $('#wheel-hl');
   if (idx < 0) { hl.style.opacity = 0; return; }
   const x = list[idx];
-  const p = L.pos(idx);
   const color = x.off ? '#ffffff' : x.st.color;
   const span = L.step;
-  const from = p.angle - span / 2;
-  // closest-side = połowa średnicy, więc ułamek W × 200 = procent gradientu
-  const a = (p.band[0] * 200).toFixed(1), b = (p.band[1] * 200).toFixed(1);
-  const mask = `radial-gradient(circle closest-side, transparent 0 ${a}%, #000 ${a}% ${b}%, transparent ${b}%)`;
-  hl.style.webkitMaskImage = mask;
-  hl.style.maskImage = mask;
+  const from = L.pos(idx).angle - span / 2;
   hl.style.opacity = 1;
-  hl.style.background = `conic-gradient(from ${from}deg, ${hexToRgba(color, 0.42)} 0deg, ${hexToRgba(color, 0.18)} ${span}deg, transparent ${span}deg 360deg)`;
+  hl.style.background =
+    `conic-gradient(from ${from}deg, ${hexToRgba(color, 0.5)} 0deg, ${hexToRgba(color, 0.22)} ${span}deg, transparent ${span}deg 360deg)`;
 }
 
 function slotFromPoint(clientX, clientY) {
@@ -704,16 +710,11 @@ function slotFromPoint(clientX, clientY) {
   const dx = clientX - (r.left + r.width / 2);
   const dy = clientY - (r.top + r.height / 2);
   const dist = Math.hypot(dx, dy) / r.width; // ułamek średnicy
+  if (dist < RING_IN - 0.02) return null;   // środek koła
   const n = slots().length;
-  const L = wheelLayout(n);
-  if (dist < L.centerR) return null; // środek koła
   let deg = (Math.atan2(dx, -dy) * 180) / Math.PI;
   if (deg < 0) deg += 360;
-  if (!L.dense) return Math.round(deg / L.step) % n;
-  const outerIdx = 2 * (Math.round(deg / L.step) % L.outer);
-  if (dist >= 0.355) return outerIdx;
-  const innerIdx = 2 * (((Math.round(deg / L.step - 0.5) % L.outer) + L.outer) % L.outer) + 1;
-  return innerIdx < n ? innerIdx : outerIdx;
+  return Math.round(deg / (360 / n)) % n;
 }
 
 let drag = null;

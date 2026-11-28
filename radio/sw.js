@@ -1,5 +1,5 @@
 /* Service worker: aplikacja działa offline (muzyka jest w IndexedDB, nie tutaj). */
-const CACHE = 'gta-radio-v2'; // zmień numer po każdej zmianie plików aplikacji
+const CACHE = 'gta-radio-v3'; // zmień numer po każdej zmianie plików aplikacji
 const ASSETS = [
   './',
   './index.html',
