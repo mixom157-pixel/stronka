@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Radio GTA</title>
+  <meta name="description" content="Radio jak w grze – stacje grają cały czas, Ty tylko przełączasz.">
+  <meta name="theme-color" content="#0b0614">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Radio GTA">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-sun"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <main id="home" class="home">
+    <header class="topbar">
+      <div class="brand"><span>RADIO</span><small>na żywo</small></div>
+      <button id="btn-settings" class="btn-top" type="button" aria-label="Zarządzaj stacjami">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <span>Stacje</span>
+      </button>
+    </header>
+
+    <div class="wheel-wrap">
+      <div id="wheel" class="wheel" role="listbox" aria-label="Koło wyboru stacji">
+        <div class="wheel-ring" aria-hidden="true"></div>
+        <div id="wheel-hl" class="wheel-hl" aria-hidden="true"></div>
+        <div id="wheel-items" class="wheel-items"></div>
+        <div id="center" class="center" aria-live="polite">
+          <div id="c-status" class="c-status"><span class="dot"></span><span id="c-status-text">WYŁĄCZONE</span></div>
+          <div id="c-name" class="c-name">Radio</div>
+          <div id="c-track" class="c-track">Dotknij, aby włączyć</div>
+          <div class="c-progress" aria-hidden="true"><div id="c-bar" class="c-bar"></div></div>
+          <div id="c-time" class="c-time"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="controls" aria-label="Sterowanie">
+      <button id="btn-prev" class="ctl" type="button" aria-label="Poprzednia stacja">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button id="btn-power" class="ctl ctl-power" type="button" aria-label="Wyłącz radio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0" /></svg>
+        <span id="btn-power-label">Wyłącz radio</span>
+      </button>
+      <button id="btn-next" class="ctl" type="button" aria-label="Następna stacja">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Panel zarządzania stacjami -->
+  <section id="panel" class="panel" hidden aria-label="Stacje">
+    <header class="panel-head">
+      <button id="panel-back" class="btn-ghost" type="button">‹ Wstecz</button>
+      <h1 id="panel-title">Stacje</h1>
+      <button id="panel-close" class="btn-ghost strong" type="button">Gotowe</button>
+    </header>
+    <div id="panel-body" class="panel-body"></div>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <!-- Jeden element audio dla całej aplikacji (gra po zablokowaniu ekranu na iOS) -->
+  <audio id="player" playsinline webkit-playsinline preload="auto" x-webkit-airplay="allow"></audio>
+
+  <script src="schedule.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
