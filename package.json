@@ -1,0 +1,9 @@
+{
+  "name": "stronka",
+  "private": true,
+  "description": "Radio jak w GTA 6 – PWA na iPhone'a (folder radio/)",
+  "scripts": {
+    "test": "node --test radio/tests/schedule.test.js",
+    "serve": "python3 -m http.server 8080"
+  }
+}
