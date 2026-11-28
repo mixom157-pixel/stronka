@@ -4,14 +4,36 @@
 const S = window.RadioSchedule;
 const $ = (sel, el = document) => el.querySelector(sel);
 
+// [nazwa, kolor, krótka etykieta na gęstym kole]
 const DEFAULT_STATIONS = [
-  ['Cocoteo FM', '#ff3d9a'],
-  ['Back Country Radio', '#f2a33a'],
-  ['AfroBank FM', '#2ee6a0'],
-  ['The Chamber 106.6', '#a45cff'],
-  ['Flash FM', '#28d7ff'],
-  ['Dirty South Classics', '#ff6a2b']
+  ['Cocoteo FM', '#ff3d9a', 'Cocoteo'],
+  ['Back Country Radio', '#f2a33a', 'Back Country'],
+  ['AfroBank FM', '#2ee6a0', 'AfroBank'],
+  ['The Chamber 106.6', '#a45cff', '106.6'],
+  ['Flash FM', '#28d7ff', 'Flash'],
+  ['Dirty South Classics', '#ff6a2b', 'Dirty South'],
+  // Pozostałe stacje z gry (dodane w wersji 2)
+  ['CircoLoco Records Radio', '#ff4fd8', 'Circo Loco'],
+  ['Emotion 98.3', '#ff7ab6', '98.3'],
+  ['Gloriana Blues Radio', '#3d7bff', 'Blues'],
+  ['Honey FM', '#ffc93c', 'Honey'],
+  ['Kaleidoscope FM', '#b06bff', 'Kaleido'],
+  ['Leonida Jazz Radio', '#d9a55b', 'Jazz'],
+  ['Radio La Ola', '#00c2b8', 'La Ola'],
+  ['Radio On-U', '#7dff6a', 'On-U'],
+  ['Stockyard FM', '#c8763a', 'Stock yard'],
+  ['Symphony FM', '#e8e3f0', 'Symph'],
+  ['The Sniper of La Perle', '#ff4d4d', 'Sniper'],
+  ['The Vault Radio', '#9aa0b4', 'Vault'],
+  ['V-Rock', '#ff3b3b', 'V-Rock'],
+  ['VCRR', '#ff9f1c', 'VCRR'],
+  ['Vice City FM', '#ff5ec4', 'Vice City'],
+  ['Worldwide FM', '#ffe14d', 'World wide'],
+  ['WKTT', '#9db4c0', 'WKTT'],
+  ['The Wipe', '#5cffd6', 'Wipe']
 ];
+const DEFAULTS_VERSION = 2;
+const SHORT_LABELS = new Map(DEFAULT_STATIONS.map(([n, , s]) => [n.toLowerCase(), s]));
 const PALETTE = ['#ff3d9a', '#ff2e4d', '#ff6a2b', '#f2a33a', '#ffe14d', '#9dff4d', '#2ee6a0', '#28d7ff', '#3d7bff', '#a45cff', '#ff5cf0', '#ffffff'];
 const LS_KEY = 'gtaRadio.state';
 
@@ -76,8 +98,12 @@ function guessType(file) {
   const map = { mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', caf: 'audio/x-caf', ogg: 'audio/ogg' };
   return map[ext] || file.type || 'audio/mpeg';
 }
-function abbr(name) {
-  return esc(name);
+/** Krótka etykieta na małą ikonę: z listy domyślnych albo wyliczona z nazwy. */
+function shortLabel(name) {
+  const known = SHORT_LABELS.get(name.toLowerCase());
+  if (known) return known;
+  const words = name.replace(/^(the|radio)\s+/i, '').replace(/\s+(fm|radio)$/i, '').split(/\s+/).filter(Boolean);
+  return words.slice(0, 2).join(' ') || name;
 }
 
 let toastTimer = null;
@@ -591,30 +617,61 @@ function slots() {
   return [{ off: true }].concat(state.stations.map(st => ({ st })));
 }
 
+/*
+ * Układ koła. Do 14 pozycji: jeden pierścień. Więcej: dwa pierścienie „na zakładkę”
+ * (parzyste pozycje na zewnątrz, nieparzyste w środku), żeby ikony były duże.
+ * Promienie i pasma są ułamkami średnicy koła (W).
+ */
+function wheelLayout(n) {
+  if (n <= 14) {
+    const step = 360 / n;
+    return {
+      dense: false, step, centerR: 0.26,
+      pos: i => ({ angle: i * step, R: 0.39, band: [0.285, 0.5] })
+    };
+  }
+  const outer = Math.ceil(n / 2);
+  const step = 360 / outer;
+  return {
+    dense: true, step, outer, centerR: 0.21,
+    pos: i => (i % 2 === 0
+      ? { angle: (i / 2) * step, R: 0.425, band: [0.355, 0.5] }
+      : { angle: ((i - 1) / 2 + 0.5) * step, R: 0.29, band: [0.22, 0.355] })
+  };
+}
+
+function slotSize(L, W) {
+  if (!L.dense) return Math.max(34, Math.min(W * 0.2, (2 * Math.PI * 0.39 * W / (360 / L.step)) * 0.84, 108));
+  const halfArc = Math.PI * 0.36 * W / L.outer;           // odstęp kątowy sąsiadów zewn./wewn.
+  const diag = Math.hypot(halfArc, (0.425 - 0.29) * W);    // odległość sąsiadów na zakładkę
+  return Math.max(30, Math.min(W * 0.14, diag * 0.92, (2 * Math.PI * 0.29 * W / L.outer) * 0.92));
+}
+
 function renderWheel() {
   const list = slots();
   const n = list.length;
   const box = $('#wheel-items');
-  const size = wheel.clientWidth || 360;
-  const R = 0.39; // promień środka pierścienia (ułamek średnicy koła)
-  const ringWidth = size * 0.2;
-  const chord = 2 * Math.PI * R * size / n;
-  const s = Math.max(34, Math.min(ringWidth * 0.98, chord * 0.84, 108));
+  const W = wheel.clientWidth || 360;
+  const L = wheelLayout(n);
+  wheel.classList.toggle('dense', L.dense);
+  const s = slotSize(L, W);
   const activeIdx = state.on ? list.findIndex(x => x.st && x.st.id === state.currentId) : 0;
   box.innerHTML = list.map((x, i) => {
-    const a = (i / n) * Math.PI * 2;
-    const left = 50 + Math.sin(a) * R * 100;
-    const top = 50 - Math.cos(a) * R * 100;
+    const p = L.pos(i);
+    const a = (p.angle * Math.PI) / 180;
+    const left = 50 + Math.sin(a) * p.R * 100;
+    const top = 50 - Math.cos(a) * p.R * 100;
     const color = x.off ? '#e8e3f0' : x.st.color;
     const cls = ['slot', x.off ? 'off' : '', i === activeIdx ? 'active' : '', i === state.hoverSlot ? 'hover' : '', x.st && !hasPlayable(x.st) ? 'empty' : ''].join(' ');
     let inner;
     if (x.off) inner = '<svg viewBox="0 0 24 24"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0" /></svg>';
     else {
       const lu = logoUrl(x.st);
-      // Rozmiar tekstu dopasowany do najdłuższego słowa, żeby nie łamać wyrazów.
-      const longest = Math.max(4, ...x.st.name.split(/\s+/).map(w => w.length));
-      const fs = Math.min(s * 0.19, (s * 0.8) / (longest * 0.74));
-      inner = lu ? `<img src="${lu}" alt="">` : `<span class="abbr" style="font-size:${fs.toFixed(1)}px">${abbr(x.st.name)}</span>`;
+      // Na gęstym kole krótka etykieta; pełna nazwa pokazuje się w środku przy wyborze.
+      const text = L.dense || s < 60 ? shortLabel(x.st.name) : x.st.name;
+      const longest = Math.max(3, ...text.split(/\s+/).map(w => w.length));
+      const fs = Math.min(s * (L.dense ? 0.26 : 0.19), (s * 0.74) / (longest * 0.72));
+      inner = lu ? `<img src="${lu}" alt="">` : `<span class="abbr" style="font-size:${fs.toFixed(1)}px">${esc(text)}</span>`;
     }
     const label = x.off ? 'Wyłącz radio' : x.st.name;
     return `<div class="${cls}" role="option" aria-label="${esc(label)}" aria-selected="${i === activeIdx}" style="--x:${left}%;--y:${top}%;--s:${s}px;--c:${color};--cs:${hexToRgba(color, 0.45)}">${inner}</div>`;
@@ -624,14 +681,20 @@ function renderWheel() {
 
 function renderHighlight() {
   const list = slots();
-  const n = list.length;
+  const L = wheelLayout(list.length);
   const idx = state.hoverSlot != null ? state.hoverSlot : state.on ? list.findIndex(x => x.st && x.st.id === state.currentId) : 0;
   const hl = $('#wheel-hl');
   if (idx < 0) { hl.style.opacity = 0; return; }
   const x = list[idx];
+  const p = L.pos(idx);
   const color = x.off ? '#ffffff' : x.st.color;
-  const span = 360 / n;
-  const from = idx * span - span / 2;
+  const span = L.step;
+  const from = p.angle - span / 2;
+  // closest-side = połowa średnicy, więc ułamek W × 200 = procent gradientu
+  const a = (p.band[0] * 200).toFixed(1), b = (p.band[1] * 200).toFixed(1);
+  const mask = `radial-gradient(circle closest-side, transparent 0 ${a}%, #000 ${a}% ${b}%, transparent ${b}%)`;
+  hl.style.webkitMaskImage = mask;
+  hl.style.maskImage = mask;
   hl.style.opacity = 1;
   hl.style.background = `conic-gradient(from ${from}deg, ${hexToRgba(color, 0.42)} 0deg, ${hexToRgba(color, 0.18)} ${span}deg, transparent ${span}deg 360deg)`;
 }
@@ -640,12 +703,17 @@ function slotFromPoint(clientX, clientY) {
   const r = wheel.getBoundingClientRect();
   const dx = clientX - (r.left + r.width / 2);
   const dy = clientY - (r.top + r.height / 2);
-  const dist = Math.hypot(dx, dy) / (r.width / 2);
-  if (dist < 0.52) return null; // środek koła
+  const dist = Math.hypot(dx, dy) / r.width; // ułamek średnicy
   const n = slots().length;
+  const L = wheelLayout(n);
+  if (dist < L.centerR) return null; // środek koła
   let deg = (Math.atan2(dx, -dy) * 180) / Math.PI;
   if (deg < 0) deg += 360;
-  return Math.round(deg / (360 / n)) % n;
+  if (!L.dense) return Math.round(deg / L.step) % n;
+  const outerIdx = 2 * (Math.round(deg / L.step) % L.outer);
+  if (dist >= 0.355) return outerIdx;
+  const innerIdx = 2 * (((Math.round(deg / L.step - 0.5) % L.outer) + L.outer) % L.outer) + 1;
+  return innerIdx < n ? innerIdx : outerIdx;
 }
 
 let drag = null;
@@ -731,7 +799,7 @@ function renderCenter() {
     }
     st = hover.st;
     pos = livePos(st);
-    status = 'PODGLĄD – PUŚĆ, ABY WŁĄCZYĆ';
+    status = 'PODGLĄD';
   } else if (state.on && station(state.currentId)) {
     st = station(state.currentId);
     const p = state.playing;
@@ -1198,11 +1266,25 @@ async function init() {
     await DB.open();
     let stations = await DB.getStations();
     const seeded = await DB.getMeta('seeded');
+    const version = (await DB.getMeta('defaultsVersion')) || (seeded ? 1 : 0);
     if (!stations.length && !seeded) {
       stations = DEFAULT_STATIONS.map(([name, color], i) => newStation(name, color, i));
       await DB.putStations(stations);
       await DB.setMeta('seeded', true);
+    } else if (version < DEFAULTS_VERSION) {
+      // Aktualizacja: dopisz nowe stacje z gry (bez duplikatów, nie ruszając istniejących).
+      const have = new Set(stations.map(s => s.name.toLowerCase()));
+      let order = stations.reduce((m, s) => Math.max(m, s.order), -1) + 1;
+      const added = DEFAULT_STATIONS.slice(6)
+        .filter(([name]) => !have.has(name.toLowerCase()))
+        .map(([name, color]) => newStation(name, color, order++));
+      if (added.length) {
+        await DB.putStations(added);
+        stations = stations.concat(added);
+        setTimeout(() => toast(`Dodano ${added.length} nowych stacji z gry.`), 800);
+      }
     }
+    await DB.setMeta('defaultsVersion', DEFAULTS_VERSION);
     state.stations = stations.sort((a, b) => a.order - b.order);
     const files = await DB.getFiles();
     files.forEach(f => state.files.set(f.id, f));

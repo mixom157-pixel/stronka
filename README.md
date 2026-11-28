@@ -37,7 +37,7 @@ Reszta „gra” wyłącznie w obliczeniach.
 
 - Koło wyboru stacji w stylu GTA. Stuknij ikonę albo przeciągnij palcem po kole i puść.
   W trakcie przeciągania środek pokazuje, co **teraz** leci na wskazanej stacji.
-- Na start 6 stacji: Cocoteo FM, Back Country Radio, AfroBank FM, The Chamber 106.6, Flash FM, Dirty South Classics.
+- Na start wszystkie 24 stacje z gry (Cocoteo FM, Back Country Radio, AfroBank FM, The Chamber 106.6, Flash FM, Dirty South Classics, VCRR, Vice City FM, V-Rock i inne). Przy ponad 14 stacjach koło ma dwa pierścienie. Listy utworów: `muzyka/LISTY_UTWOROW.md`.
   Każda ma swój kolor. Bez logo Rockstara: możesz dodać własny obrazek jako logo.
 - **Stacje** (przycisk w prawym górnym rogu): dodawanie, zmiana nazwy, koloru i logo, kolejność na kole, usuwanie.
 - Utwory MP3/M4A oraz osobna lista **jingli i wstawek DJ-a**. Można zaznaczyć wiele plików naraz.
